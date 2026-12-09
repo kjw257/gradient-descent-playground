@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Why Bigger Steps Don't Always Get You There Faster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <!-- Page heading -->
+        <div class="pill">INTERACTIVE DEEP LEARNING EXPLORATION</div>
+
+        <h1>Why Bigger Steps Don't Always Get You There Faster</h1>
+
+        <p class="lede">
+            Gradient descent follows a slope downhill. Try changing its step size:
+            a larger learning rate can speed up training, cause repeated overshooting,
+            or even make the loss explode.
+        </p>
+
+        <!-- Interactive playground: graph + controls -->
+        <div class="app">
+            <!-- Left: loss graph -->
+            <section class="panel">
+                <h2>The loss landscape</h2>
+
+                <div class="canvaswrap">
+                    <canvas
+                        id="plot"
+                        width="700"
+                        height="500"
+                        role="img"
+                        aria-label="Loss contours and gradient descent path"
+                    ></canvas>
+
+                    <div class="legend">
+                        <span>
+                            <i class="swatch" style="background: #fbbf77"></i>
+                            Optimization path
+                        </span>
+                        <span>
+                            <i class="swatch" style="background: #61e1c0"></i>
+                            Minimum
+                        </span>
+                        <span>
+                            <i class="swatch" style="background: #b1d8ff"></i>
+                            Current position
+                        </span>
+                    </div>
+                </div>
+
+                <p class="note">
+                    Contours join parameters with equal loss. For this round bowl,
+                    both parameter directions have the same curvature.
+                </p>
+            </section>
+
+            <!-- Right: sliders, buttons, and current values -->
+            <section class="panel">
+                <h2>Experiment controls</h2>
+
+                <div class="control">
+                    <div class="controlhead">
+                        <label for="lr">Learning rate (α)</label>
+                        <output id="lrval">0.20</output>
+                    </div>
+                    <input id="lr" type="range" min="0.05" max="2.20" step="0.05" value="0.20">
+                </div>
+
+                <div class="control">
+                    <div class="controlhead">
+                        <label for="beta">Momentum (β)</label>
+                        <output id="betaval">0.00</output>
+                    </div>
+                    <input id="beta" type="range" min="0" max="0.95" step="0.05" value="0">
+                </div>
+
+                <div class="buttons">
+                    <button id="run" class="primary">▶ Run</button>
+                    <button id="step">Step once</button>
+                    <button id="reset">↺ Reset</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <strong id="iter">0</strong>
+                        <span>Iteration</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="loss">9.6050</strong>
+                        <span>Current loss</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="px">3.60</strong>
+                        <span>Parameter x</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="py">2.50</strong>
+                        <span>Parameter y</span>
+                    </div>
+                </div>
+
+                <p id="status" class="explain" aria-live="polite">
+                    Press Run or Step once to begin.
+                </p>
+
+                <p class="note">
+                    Changing a slider resets the experiment, so every run starts
+                    at the same point.
+                </p>
+            </section>
+        </div>
+
+        <!-- Mathematical explanation -->
+        <section class="panel info">
+            <h2>What the visualization actually computes</h2>
+
+            <p>
+                Surface A — Round Bowl: a deliberately simple two-parameter convex
+                loss function with one minimum at (0, 0). Here x and y are model
+                parameters, not input data.
+            </p>
+
+            <div class="math">
+                L(x, y) = ½(x² + y²)<br>
+                ∇L(x, y) = (x, y)<br>
+                mₜ₊₁ = βmₜ + (1 − β)∇L(xₜ, yₜ)<br>
+                (xₜ₊₁, yₜ₊₁) = (xₜ, yₜ) − αmₜ₊₁
+            </div>
+
+            <p>
+                When β = 0, the momentum rule becomes ordinary gradient descent.
+                When β &gt; 0, it blends gradients across steps. Momentum can reduce
+                zig-zagging, but it does not guarantee faster convergence or prevent
+                divergence for every setting.
+            </p>
+
+            <p>
+                <strong>Try three experiments:</strong> α = 0.10 (slow), α = 0.80
+                (fast convergence), and α = 2.10 (divergence without momentum).
+                Then try β = 0.80. For β = 0, each coordinate obeys
+                pₜ₊₁ = (1 − α)pₜ. Therefore GD converges only when
+                0 &lt; α &lt; 2. This bound applies to Surface A, not to every
+                loss function.
+            </p>
+
+            <p class="note">
+                This is a mathematical demonstration, not a trained deep neural network.
+                Later stages will add Surface B (narrow valley) and Surface D (double well).
+            </p>
+        </section>
+    </main>
+
+    <!-- Load the interactive behavior after HTML parsing -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+/* 1. Shared colors and box sizing */
+:root {
+    color-scheme: dark;
+    --bg: #0d1522;
+    --card: #172231;
+    --border: #516074;
+    --ink: #e8edf3;
+    --muted: #b0bdcd;
+    --a: #fbbf77;
+    --b: #61e1c0;
+    --font: Consolas, "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+/* 2. Page typography and overall layout */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input,
+output {
+    font: inherit;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 22px 68px;
+}
+
+h1 {
+    max-width: 900px;
+    margin: 0 0 14px;
+    font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+h2 {
+    margin: 0 0 14px;
+    font-size: 1.15rem;
+}
+
+.lede {
+    max-width: 780px;
+    margin: 0 0 28px;
+    color: var(--muted);
+}
+
+.pill {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 4px 9px;
+    color: var(--b);
+    background: #173135;
+    border: 1px solid #477975;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0;
+}
+
+/* 3. Two-column playground and panels */
+.app {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
+    gap: 18px;
+}
+
+.panel {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.canvaswrap {
+    position: relative;
+    padding: 12px;
+    background: #0e192c;
+    border: 1px solid var(--border);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.4;
+}
+
+/* 4. Graph legend and small explanations */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 4px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 5px;
+    vertical-align: middle;
+    border: 1px solid #718096;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 0.87rem;
+}
+
+/* 5. Sliders and buttons */
+.control {
+    margin: 12px 0 22px;
+}
+
+.controlhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+label {
+    font-size: 0.93rem;
+    font-weight: bold;
+}
+
+output {
+    color: var(--a);
+    font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--a);
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    padding: 10px 13px;
+    cursor: pointer;
+    color: var(--ink);
+    background: #293c56;
+    border: 1px solid #637a98;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #38526e;
+}
+
+button.primary {
+    background: #865125;
+    border-color: #d39b5d;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 6. Numeric status and output box */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+.stat {
+    padding: 12px;
+    background: #101c2a;
+    border: 1px solid #36475c;
+}
+
+.stat strong {
+    display: block;
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.explain {
+    margin-top: 18px;
+    color: #d4e0f2;
+    font-size: 0.93rem;
+}
+
+/* 7. Mathematical explanation below the playground */
+.info {
+    max-width: 850px;
+    margin-top: 22px;
+}
+
+.info p {
+    margin: 0.65em 0;
+}
+
+.math {
+    padding: 12px;
+    overflow: auto;
+    background: #101c2a;
+    border: 1px solid #36475c;
+    font-family: var(--font);
+    font-size: 1rem;
+}
+
+.danger {
+    color: #ffb0aa;
+}
+
+.good {
+    color: #65eccb;
+}
+
+.neutral {
+    color: #e6c991;
+}
+
+/* 8. Small screens: stack the columns */
+@media (max-width: 760px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 24px 14px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
