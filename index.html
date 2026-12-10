@@ -28,6 +28,20 @@
             <section class="panel">
                 <h2>The loss landscape</h2>
 
+                <!-- Surface selector: same details / summary / button pattern as presets -->
+                <details id="surface-selector" class="preset-selector surface-selector">
+                    <summary id="surface-selector-label">A — Round Bowl</summary>
+                    <div class="preset-options">
+                        <button type="button" data-surface="round">A — Round Bowl</button>
+                        <button type="button" data-surface="narrow">B — Narrow Valley</button>
+                        <button type="button" data-surface="rough">E — Irregular Ripples</button>
+                    </div>
+                </details>
+
+                <p id="surface-description" class="surface-description">
+                    Same curvature in both directions; compare step sizes.
+                </p>
+
                 <div class="canvaswrap">
                     <canvas
                         id="plot"
@@ -54,8 +68,8 @@
                 </div>
 
                 <p class="note">
-                    Contours join parameters with equal loss. For this round bowl,
-                    both parameter directions have the same curvature.
+                    Each contour connects points of equal loss. The path changes with
+                    the learning rate, momentum, and selected surface.
                 </p>
             </section>
 
@@ -63,7 +77,7 @@
             <section class="panel">
                 <h2>Experiment controls</h2>
 
-                <!-- Guided experiments: one compact selector, one experiment at a time -->
+                <!-- Each surface has its own guided experiments. -->
                 <div class="experiment-tabs" role="tablist" aria-label="Experiment mode">
                     <button id="tab-manual" class="tab active" role="tab" aria-selected="true" aria-controls="manual-intro">Manual exploration</button>
                     <button id="tab-presets" class="tab" role="tab" aria-selected="false" aria-controls="preset-panel">Guided experiments</button>
@@ -77,21 +91,16 @@
                     <!-- Dropdown closes automatically after an experiment is selected -->
                     <details id="preset-selector" class="preset-selector">
                         <summary id="preset-selector-label">01 — Momentum helps a lot</summary>
-                        <div class="preset-options">
-                            <button type="button" data-experiment="1">01 — Momentum helps a lot</button>
-                            <button type="button" data-experiment="2">02 — Momentum can be slower</button>
-                            <button type="button" data-experiment="3">03 — A step too large</button>
+                        <div id="experiment-options" class="preset-options">
+                            <!-- Buttons are populated for the selected surface by script.js. -->
                         </div>
                     </details>
 
                     <!-- Only the selected experiment is visible -->
                     <div id="preset-current" class="preset-current">
-                        <p id="preset-description" class="preset-description">
-                            At α = 1.95, plain GD oscillates for many steps; a little momentum helps.
-                        </p>
-                        <div class="preset-buttons">
-                            <button id="preset-gd" type="button" data-alpha="1.95" data-beta="0.00">GD · 157 steps</button>
-                            <button id="preset-momentum" type="button" data-alpha="1.95" data-beta="0.20">Momentum · 10 steps</button>
+                        <p id="preset-description" class="preset-description"></p>
+                        <div id="preset-buttons" class="preset-buttons">
+                            <!-- Two or three comparison buttons appear here. -->
                         </div>
                     </div>
                 </div>
@@ -115,6 +124,7 @@
 
                 <div class="buttons">
                     <button id="run" class="primary">▶ Run</button>
+                    <button id="finish">» To result</button>
                     <button id="step">Step once</button>
                     <button id="reset">↺ Reset</button>
                 </div>
@@ -143,8 +153,8 @@
                 </p>
 
                 <p class="note">
-                    Changing a slider resets the experiment, so every run starts
-                    at the same point.
+                    Changing a slider or surface resets the path. Each surface has its own
+                    guided experiments. “To result” completes up to 2,000 steps immediately.
                 </p>
             </section>
         </div>
@@ -154,9 +164,10 @@
             <h2>What the visualization actually computes</h2>
 
             <p>
-                Surface A — Round Bowl: a deliberately simple two-parameter convex
-                loss function with one minimum at (0, 0). Here x and y are model
-                parameters, not input data.
+                This playground uses two adjustable model parameters, x and y,
+                not input features. Select Surface A for the equations below.
+                Surfaces B and E will receive their full walkthroughs once
+                the experiments have been finalized.
             </p>
 
             <div class="math">
@@ -183,8 +194,9 @@
             </p>
 
             <p class="note">
-                This is a mathematical demonstration, not a trained deep neural network.
-                Later stages will add Surface B (narrow valley) and Surface D (double well).
+                This is a mathematical demonstration, not a trained neural network.
+                For the bumpy surface, the ripple pattern is fixed between runs
+                so different optimizer settings remain comparable.
             </p>
         </section>
     </main>

@@ -387,3 +387,36 @@ button:disabled {
         padding: 15px;
     }
 }
+
+/* 9. Surface selector reuses the preset dropdown style */
+.surface-selector {
+    margin: 0 0 8px;
+}
+
+.surface-description {
+    min-height: 2.5em;
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+/* Keep choices in the page flow rather than overlapping the chart. */
+.surface-selector[open] .preset-options {
+    position: static;
+}
+
+/* Three-way comparison on the irregular surface: keep buttons readable. */
+.preset-buttons button {
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+
+@media (max-width: 960px) {
+    .preset-buttons {
+        flex-wrap: wrap;
+    }
+    .preset-buttons button {
+        flex-basis: 110px;
+    }
+}

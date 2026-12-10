@@ -1,22 +1,21 @@
-# Gradient Descent Playground
+# Gradient Descent Playground — A, B, E
 
-An interactive educational blog project about gradient descent, learning rates, and momentum.
-
-## Run locally
-Open `index.html` in Chrome. No installation required.
+Three deterministic loss landscapes with a shared optimizer and compact, surface-specific guided experiments.
 
 ## Files
-- `index.html`: structure and explanatory copy
-- `style.css`: visual design
-- `script.js`: loss function, GD and momentum, and HTML Canvas visualization
+- `index.html`: page layout, two dropdown selectors, sliders, buttons, statistics.
+- `style.css`: square-edged, monospace styling and responsive layout.
+- `script.js`: loss functions, gradients, contours, GD/momentum, selectors and presets.
 
-## Status
-Stage 1: Surface A (Round Bowl). Surface B (Narrow Valley) and Surface D (Double Well) are planned.
+Open `index.html` locally, or publish the folder via GitHub Pages.
 
-## Notes
-The simulation is mathematical; it does not train a neural network.
+## Guided experiments
+Select a surface, then switch to **Guided experiments**. The experiment dropdown only shows scenarios for that surface. Pick a variant to load its alpha and beta; then use **Run**, **Step once**, or **To result**. To result applies exactly the same step updates but draws the final path without waiting for each animation frame.
 
+- **A / Round Bowl**: momentum helps at alpha=1.95; momentum can slow alpha=0.20; a large step alpha=2.10 diverges under GD.
+- **B / Narrow Valley**: zig-zag at alpha=0.24, beta=0 vs smoother momentum beta=0.30.
+- **E / Irregular Ripples**: alpha=0.85 with beta=0.30/0.85 (local/global); alpha=1.40 with beta=0.40/0.70/0.95 (right local/global/left local).
 
-## Compact guided presets
+The irregular surface uses a **fixed analytic function**, not random noise on each run. The unique global minimum is (0,0). Displayed loss `0` means the numerical value is at or below 1e-6, not mathematically exactly zero. A stationary local minimum can have a higher loss.
 
-In Guided experiments, select a scenario from the dropdown. Only one scenario description and its two configuration buttons remain visible. Selecting an option closes the dropdown. Clicking GD/Momentum applies alpha and beta and resets the run; press Run to execute. The original math and graph rendering were not modified.
+The lower long-form blog discussion remains intentionally provisional until the experiments are finalized.
