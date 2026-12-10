@@ -17,6 +17,14 @@ const surfaces = {
 };
 const surface=surfaces.round;
 const loss=p=>surface.loss(p);
+const LOSS_THRESHOLD=1e-6;
+
+function formatLoss(l){
+  if(!Number.isFinite(l)) return String(l);
+  if(l<=LOSS_THRESHOLD) return '0';
+  if(l<0.0001) return l.toExponential(3);
+  return l.toFixed(4);
+}
 
 function reset(){
   stop();
@@ -37,7 +45,7 @@ function stop(){
 function update(){
   draw();
   $('iter').textContent=path.length-1;
-  $('loss').textContent=loss(point).toFixed(4);
+  $('loss').textContent=formatLoss(loss(point));
   $('px').textContent=point.x.toFixed(2);
   $('py').textContent=point.y.toFixed(2);
   const l=loss(point);
@@ -46,7 +54,7 @@ function update(){
     msg='The loss is exploding: the chosen step size is unstable.';
     stop();
   }
-  else if(l<0.000001){
+  else if(l<=LOSS_THRESHOLD){
     msg='The parameters have reached the neighborhood of the minimum.';
     stop();
   }
@@ -135,9 +143,106 @@ function draw(){
   ctx.restore();
 }
 
+// Guided experiments: select one compact preset and choose its GD or momentum run.
+// Existing gradient descent mathematics, draw(), reset(), and step() stay unchanged.
+const experiments={
+  1:{
+    title:'01 — Momentum helps a lot',
+    description:'At α = 1.95, plain GD oscillates for many steps; a little momentum helps.',
+    alpha:1.95,gdBeta:0.00,momentumBeta:0.20,
+    gdLabel:'GD · 157 steps',momentumLabel:'Momentum · 10 steps'
+  },
+  2:{
+    title:'02 — Momentum can be slower',
+    description:'At α = 0.20, retaining earlier gradients can slow convergence.',
+    alpha:0.20,gdBeta:0.00,momentumBeta:0.80,
+    gdLabel:'GD · 37 steps',momentumLabel:'Momentum · 46 steps'
+  },
+  3:{
+    title:'03 — A step too large',
+    description:'At α = 2.10, plain GD diverges while this momentum configuration converges.',
+    alpha:2.10,gdBeta:0.00,momentumBeta:0.20,
+    gdLabel:'GD · diverges',momentumLabel:'Momentum · 11 steps'
+  }
+};
+
+function clearPresetSelection(){
+  document.querySelectorAll('.preset-buttons .selected').forEach(button=>{
+    button.classList.remove('selected');
+    button.setAttribute('aria-pressed','false');
+  });
+}
+
+function loadPreset(newAlpha,newBeta){
+  alpha=newAlpha;
+  beta=newBeta;
+
+  $('lr').value=alpha.toFixed(2);
+  $('beta').value=beta.toFixed(2);
+  $('lrval').textContent=alpha.toFixed(2);
+  $('betaval').textContent=beta.toFixed(2);
+
+  document.querySelectorAll('[data-alpha][data-beta]').forEach(button=>{
+    const matches=Number(button.dataset.alpha)===alpha && Number(button.dataset.beta)===beta;
+    button.classList.toggle('selected',matches);
+    button.setAttribute('aria-pressed',String(matches));
+  });
+  reset();
+}
+
+function chooseExperiment(number){
+  const e=experiments[number];
+  $('preset-selector-label').textContent=e.title;
+  $('preset-description').textContent=e.description;
+
+  const gd=$('preset-gd');
+  const momentum=$('preset-momentum');
+  gd.dataset.alpha=String(e.alpha);
+  gd.dataset.beta=String(e.gdBeta);
+  gd.textContent=e.gdLabel;
+  momentum.dataset.alpha=String(e.alpha);
+  momentum.dataset.beta=String(e.momentumBeta);
+  momentum.textContent=e.momentumLabel;
+
+  document.querySelectorAll('[data-experiment]').forEach(button=>{
+    button.setAttribute('aria-current',String(button.dataset.experiment===String(number)));
+  });
+
+  $('preset-selector').open=false;
+  clearPresetSelection();
+}
+
+function showExperimentTab(tab){
+  const guided=tab==='presets';
+  $('preset-panel').hidden=!guided;
+  $('manual-intro').hidden=guided;
+  $('tab-manual').classList.toggle('active',!guided);
+  $('tab-presets').classList.toggle('active',guided);
+  $('tab-manual').setAttribute('aria-selected',String(!guided));
+  $('tab-presets').setAttribute('aria-selected',String(guided));
+  if(!guided) $('preset-selector').open=false;
+}
+
+$('tab-manual').addEventListener('click',()=>showExperimentTab('manual'));
+$('tab-presets').addEventListener('click',()=>showExperimentTab('presets'));
+
+document.querySelectorAll('[data-experiment]').forEach(button=>{
+  button.addEventListener('click',()=>chooseExperiment(button.dataset.experiment));
+});
+
+document.querySelectorAll('[data-alpha][data-beta]').forEach(button=>{
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>{
+    loadPreset(Number(button.dataset.alpha),Number(button.dataset.beta));
+  });
+});
+
+chooseExperiment(1);
+
 $('lr').addEventListener(
   'input',e=>{
     alpha=Number(e.target.value);
+    clearPresetSelection();
     $('lrval').textContent=alpha.toFixed(2);
     reset();
   }
@@ -145,6 +250,7 @@ $('lr').addEventListener(
 $('beta').addEventListener(
   'input',e=>{
     beta=Number(e.target.value);
+    clearPresetSelection();
     $('betaval').textContent=beta.toFixed(2);
     reset();
   }

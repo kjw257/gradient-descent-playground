@@ -15,3 +15,8 @@ Stage 1: Surface A (Round Bowl). Surface B (Narrow Valley) and Surface D (Double
 
 ## Notes
 The simulation is mathematical; it does not train a neural network.
+
+
+## Compact guided presets
+
+In Guided experiments, select a scenario from the dropdown. Only one scenario description and its two configuration buttons remain visible. Selecting an option closes the dropdown. Clicking GD/Momentum applies alpha and beta and resets the run; press Run to execute. The original math and graph rendering were not modified.

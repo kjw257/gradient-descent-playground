@@ -178,6 +178,139 @@ button:disabled {
     cursor: not-allowed;
 }
 
+/* 5b. Guided experiment tabs and preset choices */
+.experiment-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 4px 0 12px;
+    border: 1px solid var(--border);
+}
+
+.experiment-tabs .tab {
+    padding: 9px 5px;
+    background: #101c2a;
+    border: 0;
+    font-weight: normal;
+    font-size: 0.82rem;
+}
+
+.experiment-tabs .tab + .tab {
+    border-left: 1px solid var(--border);
+}
+
+.experiment-tabs .tab.active {
+    background: #38526e;
+    color: #fff;
+    font-weight: bold;
+}
+
+.tab-intro {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.87rem;
+}
+
+/* Preset selector: keep the controls compact when not expanded */
+.preset-panel {
+    margin-bottom: 14px;
+}
+
+.preset-panel[hidden],
+.tab-intro[hidden] {
+    display: none;
+}
+
+.preset-selector {
+    position: relative;
+    margin-bottom: 9px;
+    background: #101c2a;
+    border: 1px solid var(--border);
+}
+
+.preset-selector summary {
+    display: block;
+    cursor: pointer;
+    padding: 9px 34px 9px 10px;
+    position: relative;
+    font-size: 0.84rem;
+    font-weight: bold;
+    list-style: none;
+}
+
+.preset-selector summary::-webkit-details-marker {
+    display: none;
+}
+
+.preset-selector summary::after {
+    content: "";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-70%) rotate(45deg);
+}
+
+.preset-selector[open] summary::after {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+.preset-options {
+    border-top: 1px solid var(--border);
+}
+
+.preset-options button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    font-weight: normal;
+    font-size: 0.83rem;
+    border: 0;
+    background: #101c2a;
+}
+
+.preset-options button + button {
+    border-top: 1px solid var(--border);
+}
+
+.preset-options button:hover,
+.preset-options button[aria-current="true"] {
+    background: #38526e;
+}
+
+.preset-current {
+    padding: 0 2px;
+}
+
+.preset-description {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.79rem;
+    line-height: 1.45;
+}
+
+.preset-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.preset-buttons button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 5px;
+    font-size: 0.76rem;
+    font-weight: normal;
+}
+
+.preset-buttons button.selected {
+    outline: 2px solid var(--a);
+    outline-offset: -2px;
+}
+
 /* 6. Numeric status and output box */
 .stats {
     display: grid;

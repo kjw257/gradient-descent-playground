@@ -63,6 +63,40 @@
             <section class="panel">
                 <h2>Experiment controls</h2>
 
+                <!-- Guided experiments: one compact selector, one experiment at a time -->
+                <div class="experiment-tabs" role="tablist" aria-label="Experiment mode">
+                    <button id="tab-manual" class="tab active" role="tab" aria-selected="true" aria-controls="manual-intro">Manual exploration</button>
+                    <button id="tab-presets" class="tab" role="tab" aria-selected="false" aria-controls="preset-panel">Guided experiments</button>
+                </div>
+
+                <p id="manual-intro" class="tab-intro">
+                    Adjust the sliders yourself, then press Run or Step once.
+                </p>
+
+                <div id="preset-panel" class="preset-panel" role="tabpanel" aria-labelledby="tab-presets" hidden>
+                    <!-- Dropdown closes automatically after an experiment is selected -->
+                    <details id="preset-selector" class="preset-selector">
+                        <summary id="preset-selector-label">01 — Momentum helps a lot</summary>
+                        <div class="preset-options">
+                            <button type="button" data-experiment="1">01 — Momentum helps a lot</button>
+                            <button type="button" data-experiment="2">02 — Momentum can be slower</button>
+                            <button type="button" data-experiment="3">03 — A step too large</button>
+                        </div>
+                    </details>
+
+                    <!-- Only the selected experiment is visible -->
+                    <div id="preset-current" class="preset-current">
+                        <p id="preset-description" class="preset-description">
+                            At α = 1.95, plain GD oscillates for many steps; a little momentum helps.
+                        </p>
+                        <div class="preset-buttons">
+                            <button id="preset-gd" type="button" data-alpha="1.95" data-beta="0.00">GD · 157 steps</button>
+                            <button id="preset-momentum" type="button" data-alpha="1.95" data-beta="0.20">Momentum · 10 steps</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The sliders remain available in both modes -->
                 <div class="control">
                     <div class="controlhead">
                         <label for="lr">Learning rate (α)</label>
