@@ -35,7 +35,7 @@ const surfaces={
     })
   },
   rough:{
-    name:'E — Irregular Ripples',
+    name:'C — Irregular Ripples',
     description:'Fixed multi-frequency ripples form irregular traps and steeper patches.',
     start:{x:2.6,y:1.5},alpha:0.14,
     bounds:{xmin:-3.5,xmax:3.5,ymin:-2.8,ymax:2.8},

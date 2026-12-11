@@ -52,6 +52,12 @@ h2 {
     font-size: 1.15rem;
 }
 
+h3 {
+    margin: 22px 0 8px;
+    font-size: 1.02rem;
+    line-height: 1.4;
+}
+
 .lede {
     max-width: 780px;
     margin: 0 0 28px;

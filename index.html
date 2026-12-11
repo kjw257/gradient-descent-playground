@@ -17,9 +17,9 @@
         <h1>Why Bigger Steps Don't Always Get You There Faster</h1>
 
         <p class="lede">
-            Gradient descent follows a slope downhill. Try changing its step size:
-            a larger learning rate can speed up training, cause repeated overshooting,
-            or even make the loss explode.
+            A bigger learning rate can get us downhill faster, but it can also make
+            us overshoot. Momentum changes the path too. Use the three loss surfaces
+            to see when it helps and when it doesn't.
         </p>
 
         <!-- Interactive playground: graph + controls -->
@@ -34,7 +34,7 @@
                     <div class="preset-options">
                         <button type="button" data-surface="round">A — Round Bowl</button>
                         <button type="button" data-surface="narrow">B — Narrow Valley</button>
-                        <button type="button" data-surface="rough">E — Irregular Ripples</button>
+                        <button type="button" data-surface="rough">C — Irregular Ripples</button>
                     </div>
                 </details>
 
@@ -68,8 +68,8 @@
                 </div>
 
                 <p class="note">
-                    Each contour connects points of equal loss. The path changes with
-                    the learning rate, momentum, and selected surface.
+                    Each blue line joins points with the same loss. Orange shows the
+                    optimizer's path; green marks the global minimum.
                 </p>
             </section>
 
@@ -153,50 +153,92 @@
                 </p>
 
                 <p class="note">
-                    Changing a slider or surface resets the path. Each surface has its own
-                    guided experiments. “To result” completes up to 2,000 steps immediately.
+                    Changing a setting resets the path. Guided experiments change with the
+                    surface. To result skips the animation, not the calculations (up to 2,000 steps).
                 </p>
             </section>
         </div>
 
-        <!-- Mathematical explanation -->
+        <!-- Short guide to the experiments -->
         <section class="panel info">
-            <h2>What the visualization actually computes</h2>
+            <h2>What is happening?</h2>
 
             <p>
-                This playground uses two adjustable model parameters, x and y,
-                not input features. Select Surface A for the equations below.
-                Surfaces B and E will receive their full walkthroughs once
-                the experiments have been finalized.
+                The orange dot follows gradient descent on a loss function with two
+                parameters, x and y. The learning rate α controls the size of each
+                update. Momentum β carries information from earlier gradients.
+                These are model parameters, not the coordinates of a training example.
             </p>
 
             <div class="math">
-                L(x, y) = ½(x² + y²)<br>
-                ∇L(x, y) = (x, y)<br>
                 mₜ₊₁ = βmₜ + (1 − β)∇L(xₜ, yₜ)<br>
                 (xₜ₊₁, yₜ₊₁) = (xₜ, yₜ) − αmₜ₊₁
             </div>
 
             <p>
-                When β = 0, the momentum rule becomes ordinary gradient descent.
-                When β &gt; 0, it blends gradients across steps. Momentum can reduce
-                zig-zagging, but it does not guarantee faster convergence or prevent
-                divergence for every setting.
+                With β = 0, this is ordinary gradient descent. The same update rule
+                is used on all three surfaces; only the loss function changes.
+            </p>
+
+            <h3>A — Round Bowl: Step size</h3>
+
+            <div class="math">
+                L(x, y) = ½(x² + y²)
+            </div>
+
+            <p>
+                This is the simplest case: one minimum at the origin and the same
+                curvature in every direction. At α = 1.95, plain gradient descent
+                needs 157 steps, while β = 0.20 brings it down to 10. But at α = 0.20,
+                β = 0.80 is slower than using no momentum. Bigger steps and more
+                momentum are not automatically better. For plain gradient descent
+                on this surface, convergence requires 0 &lt; α &lt; 2.
+            </p>
+
+            <h3>B — Narrow Valley: Zig-zagging</h3>
+
+            <div class="math">
+                L(x, y) = ½(x² + 8y²)
+            </div>
+
+            <p>
+                The y-direction is eight times as steep as the x-direction.
+                At α = 0.24, ordinary gradient descent keeps crossing the valley
+                while making slower progress along it. Momentum β = 0.30 reduces
+                this zig-zagging: 24 steps instead of 103. It helps by smoothing
+                out gradients that repeatedly change direction.
+            </p>
+
+            <h3>C — Irregular Ripples: Where do we end up?</h3>
+
+            <p>
+                This surface combines a shallow bowl with three fixed cosine
+                ripples. It has one global minimum at (0, 0), where the loss is
+                zero, and several local minima with higher loss. The ripples are
+                fixed, not random noise added during each run.
             </p>
 
             <p>
-                <strong>Try three experiments:</strong> α = 0.10 (slow), α = 0.80
-                (fast convergence), and α = 2.10 (divergence without momentum).
-                Then try β = 0.80. For β = 0, each coordinate obeys
-                pₜ₊₁ = (1 − α)pₜ. Therefore GD converges only when
-                0 &lt; α &lt; 2. This bound applies to Surface A, not to every
-                loss function.
+                At α = 0.85, β = 0.30 gets stuck near a local minimum with loss
+                around 0.451. Raising β to 0.85 reaches the origin instead.
+                But more momentum is not always an improvement. At α = 1.40,
+                β = 0.40, 0.70, and 0.95 lead to the right local minimum, the
+                origin, and the left local minimum, respectively. The best result
+                is in the middle, not at the highest momentum setting.
+            </p>
+
+            <h3>What counts as convergence?</h3>
+
+            <p>
+                A displayed loss of 0 means the value fell below 10⁻⁶, not that
+                it is exactly zero. The simulation may also stop when the gradient
+                is nearly zero, even at a local minimum. A short run or a small
+                gradient does not guarantee the best solution.
             </p>
 
             <p class="note">
-                This is a mathematical demonstration, not a trained neural network.
-                For the bumpy surface, the ripple pattern is fixed between runs
-                so different optimizer settings remain comparable.
+                This is a two-parameter demonstration, not a trained neural network.
+                It is meant to make optimizer behavior easier to see.
             </p>
         </section>
     </main>
